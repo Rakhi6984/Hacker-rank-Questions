@@ -1,0 +1,82 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct {
+    long long serve_time;
+    int customer;
+} OrderInfo;
+
+static int compare_orders(const void *a, const void *b) {
+    const OrderInfo *oa = (const OrderInfo *)a;
+    const OrderInfo *ob = (const OrderInfo *)b;
+
+    if (oa->serve_time < ob->serve_time) {
+        return -1;
+    }
+    if (oa->serve_time > ob->serve_time) {
+        return 1;
+    }
+    if (oa->customer < ob->customer) {
+        return -1;
+    }
+    if (oa->customer > ob->customer) {
+        return 1;
+    }
+    return 0;
+}
+
+int* jimOrders(int orders_rows, int orders_columns, int** orders, int* result_count) {
+    (void)orders_columns;
+
+    OrderInfo *list = (OrderInfo *)malloc((size_t)orders_rows * sizeof(OrderInfo));
+    int *result = (int *)malloc((size_t)orders_rows * sizeof(int));
+
+    for (int i = 0; i < orders_rows; i++) {
+        long long order_num = (long long)orders[i][0];
+        long long prep_time = (long long)orders[i][1];
+        list[i].serve_time = order_num + prep_time;
+        list[i].customer = i + 1;
+    }
+
+    qsort(list, (size_t)orders_rows, sizeof(OrderInfo), compare_orders);
+
+    for (int i = 0; i < orders_rows; i++) {
+        result[i] = list[i].customer;
+    }
+
+    free(list);
+    *result_count = orders_rows;
+    return result;
+}
+
+int main(void) {
+    int n;
+    if (scanf("%d", &n) != 1) {
+        return 1;
+    }
+
+    int **orders = (int **)malloc((size_t)n * sizeof(int *));
+    for (int i = 0; i < n; i++) {
+        orders[i] = (int *)malloc(2 * sizeof(int));
+        scanf("%d %d", &orders[i][0], &orders[i][1]);
+    }
+
+    int result_count = 0;
+    int *result = jimOrders(n, 2, orders, &result_count);
+
+    for (int i = 0; i < result_count; i++) {
+        if (i > 0) {
+            printf(" ");
+        }
+        printf("%d", result[i]);
+    }
+    printf("\n");
+
+    free(result);
+    for (int i = 0; i < n; i++) {
+        free(orders[i]);
+    }
+    free(orders);
+
+    return 0;
+}
