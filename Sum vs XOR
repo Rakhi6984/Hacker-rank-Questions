@@ -1,0 +1,25 @@
+#include<stdio.h>
+long sumXor(long n)
+{
+    long zero_bits = 0;
+    unsigned long long val = (unsigned long long)n;
+    while(val > 0)
+    {
+        if ((val & 1ULL) == 0ULL)
+        {
+            zero_bits++;
+        }
+        val >>= 1;
+    }
+    return 1L << zero_bits;
+}
+int main(void)
+{
+    long n;
+    if (scanf("%ld", &n) != 1)
+    {
+        return 0;
+    }
+    printf("%ld\n", sumXor(n));
+    return 0;
+}
