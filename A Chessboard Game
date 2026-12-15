@@ -1,0 +1,36 @@
+#include <assert.h>
+#include <ctype.h>
+#include <limits.h>
+#include <math.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+char* chessboardGame(int x, int y) {
+    int rx = x % 4;
+    int ry = y % 4;
+    if ((rx == 1 || rx == 2) && (ry == 1 || ry == 2)) {
+        return "Second";
+    }
+    return "First";
+}
+
+int main() {
+    int t;
+    if (scanf("%d", &t) != 1) {
+        return 0;
+    }
+
+    for (int i = 0; i < t; i++) {
+        int x, y;
+        if (scanf("%d %d", &x, &y) != 2) {
+            break;
+        }
+        printf("%s\n", chessboardGame(x, y));
+    }
+
+    return 0;
+}
