@@ -1,0 +1,49 @@
+#include <assert.h>
+#include <ctype.h>
+#include <limits.h>
+#include <math.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+char* nimGame(int pile_count, int* pile) {
+    int nim_sum = 0;
+    for (int i = 0; i < pile_count; i++) {
+        nim_sum ^= pile[i];
+    }
+    if (nim_sum == 0) {
+        return "Second";
+    }
+    return "First";
+}
+
+int main() {
+    int g;
+    if (scanf("%d", &g) != 1) {
+        return 0;
+    }
+
+    for (int game = 0; game < g; game++) {
+        int n;
+        if (scanf("%d", &n) != 1) {
+            break;
+        }
+
+        int* pile = (int*)malloc((size_t)n * sizeof(int));
+        if (!pile) {
+            return 1;
+        }
+
+        for (int i = 0; i < n; i++) {
+            scanf("%d", &pile[i]);
+        }
+
+        printf("%s\n", nimGame(n, pile));
+        free(pile);
+    }
+
+    return 0;
+}
